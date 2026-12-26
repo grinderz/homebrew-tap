@@ -31,6 +31,12 @@ has `--no-quarantine`. Allow the first launch in System Settings, Privacy
 
 ## Bumping a version
 
-Nothing tracks updates here. `brew livecheck --cask <user>/tap/<cask>`
+Cask updates are manual. `brew livecheck --cask <user>/tap/<cask>`
 says whether upstream moved; then set `version` and `sha256` in the cask
 (`shasum -a 256` of the file its `url` points at) and commit.
+
+## Checks
+
+CI checks Ruby syntax and verifies that the cask token matches its filename.
+It does not evaluate the casks, install packages or download their archives.
+Renovate checks GitHub Actions for updates on weekends.
